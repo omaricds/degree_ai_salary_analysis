@@ -62,7 +62,7 @@ ai_salary_majors |>
 
 ```
 
-#### Degrees that are likely to have high AI exposure and low median salary
+#### Degrees that are likely to have low AI exposure and low median salary
 
 ```{r}
 #| warning: false
@@ -88,7 +88,7 @@ lowsal_lowai <- ai_salary_majors |>
                      newname = "Teacher"),
     field_of_study = change_name(column = field_of_study, 
                      oldname = "Sports, Kinesiology, and Physical Education/Fitness", 
-                     newname = "Kinesiology and Physical Ed")
+                     newname = "Kinesiology")
   )
 
 # This is to create columns of where i want the labels to be, coordinate wise.
@@ -130,7 +130,74 @@ ai_salary_majors |>
   theme(panel.grid = element_blank(),
         plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
 ```
+#### Degrees that are likely to have high AI exposure and low median salary
 
+```{r}
+#| warning: false
+#| echo: false
+
+change_name <- function(column, oldname, newname) {
+  column = if_else(column == oldname, newname, column)
+}
+
+lowsal_highai <- ai_salary_majors |>
+  filter(median_starting_salary < 60000 & ai_exposure_percentile > 50) |> 
+  arrange(desc(n_graduates)) |> 
+  head(4) |> 
+  mutate(
+    field_of_study = change_name(column = field_of_study, 
+                     oldname = "Business Administration, Management and Operations", 
+                     newname = "Business Administration"),
+    field_of_study = change_name(column = field_of_study, 
+                     oldname = "Psychology, General", 
+                     newname = "General Psychology"),
+    field_of_study = change_name(column = field_of_study, 
+                     oldname = "Business/Commerce, General", 
+                     newname = "General Business"),
+    field_of_study = change_name(column = field_of_study, 
+                     oldname = "Communication and Media Studies", 
+                     newname = "Communication")
+  )
+
+# This is to create columns of where i want the labels to be, coordinate wise.
+lowsal_highai <- lowsal_highai |> 
+  mutate(
+    label_x = 110,
+    label_y = seq(120000, 30000, length.out = n()) # I am using n() because if i ever change # of rows
+  )
+
+suppressPackageStartupMessages(library(plotly))
+ai_salary_majors |> 
+  ggplot(aes(x = ai_exposure_percentile, y = median_starting_salary)) +
+  geom_point(alpha = 1) +
+  annotate("rect", xmin = 0, xmax = 50, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
+  annotate("rect", xmin = 50, xmax = 100, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
+  annotate("rect", xmin = 0, xmax = 50, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
+  annotate("text", x = 75, y = 300, label = "Low salary & high AI exposure", fontface = "bold", size = 3) +
+  geom_hline(yintercept = 60000) +
+  geom_vline(xintercept = 50) +
+  geom_text(data = lowsal_highai, 
+            aes(x = label_x, y = label_y, label = field_of_study),
+            size = 5,
+            hjust = 0) +
+  geom_segment(data = lowsal_highai,
+               aes(xend = label_x - 1, yend = label_y), 
+               linewidth = 0.3,
+               linetype = "dotdash") + # The x and y are already inherited from the original ggplot2 function
+  scale_y_continuous(labels = dollar_format()) +
+  scale_x_continuous(labels = percent_format(scale = 1)) +
+  coord_cartesian(clip = "off",
+                  xlim = c(0, 100)) +
+  labs(
+    x = "",
+    y = "",
+    title = "",
+    subtitle = "",
+    caption = ""
+  ) +
+  theme(panel.grid = element_blank(),
+        plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
+```
 
 ## Chapter 1
 
