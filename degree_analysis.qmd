@@ -1,0 +1,311 @@
+---
+title: "Your KEY to succes when choosing a DEGREE"
+format: html
+editor: visual
+---
+
+
+Thinking about your degree is as stressful as talking to immigration services or going through TSA. 
+
+Even if you aren't planning on switching degrees, or already have a career this can be beneficial. 
+
+If the degree doesn't pay well or is about to be obsolete because of AI. You could be in a situation where you spent 4 years working at mcdonalds, you worked harder then everyone else, but yet you don't get paid any more then the new person straight out of high school. 
+
+That could happen if you do not choose the right path. 
+
+```{r}
+#| label: setup
+#| include: false
+
+library(tidyverse)
+library(scales)
+
+theme_set(theme_light())
+```
+
+```{r}
+#| label: load in data
+#| include: false
+#| output: false
+
+ai_salary_majors <- read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2026/2026-10-20/ai_salary_majors.csv')
+```
+
+```{r}
+#| warning: false
+#| echo: false
+
+suppressPackageStartupMessages(library(plotly))
+ai_salary_majors |> 
+  ggplot(aes(x = ai_exposure_percentile, y = median_starting_salary)) +
+  geom_point(alpha = 0.08) +
+  geom_hline(yintercept = 60000) +
+  geom_vline(xintercept = 50) +
+  annotate("rect", xmin = 50, xmax = 100, ymin = 0, ymax = 60000, alpha = 0.8, fill = "#636B2F") +
+  annotate("rect", xmin = 50, xmax = 100, ymin = 60000, ymax = 115000, alpha = 0.8, fill = "#636B2F") +
+  annotate("rect", xmin = 0, xmax = 50, ymin = 0, ymax = 60000, alpha = 0.8, fill = "#636B2F") +
+  annotate("rect", xmin = 0, xmax = 50, ymin = 60000, ymax = 115000, alpha = 0.8, fill = "#636B2F") +
+  annotate("text", x = 25, y = 90000, label = "High salary & low AI exposure", fontface = "bold") +
+  annotate("text", x = 75, y = 90000, label = "High salary & high AI exposure", fontface = "bold") +
+  annotate("text", x = 25, y = 30000, label = "Low salary & low AI exposure", fontface = "bold") +
+  annotate("text", x = 75, y = 30000, label = "Low salary & high AI exposure", fontface = "bold") +
+  scale_y_continuous(labels = dollar_format()) +
+  labs(
+    x = "",
+    y = "",
+    title = "Pick a quadrant... any quadrant",
+    subtitle = "each rectangle is a group of college degrees",
+    caption = "You'd think that the top left is the best but you may be wrong good sir... or madamme"
+  ) +
+  theme(panel.grid = element_blank())
+
+```
+
+## Chapter 1
+
+#### What Does AI Exposure mean?
+
+The dataset has AI exposure scores for language, images and LLMs im assuming,
+at the moment i'm just looking at LLMs but i could look at images and languages
+aswell.
+
+What's incredibly important is that the Data collected on AI exposure, does not
+care about whether AI makes workers better at their job or AI replaces the job itself
+thats extremely important to understand because a 100 score for AI exposure just
+means that AI has a lot to influence the field that could be replace or aid, either one
+works. You may ask how are we going to get any infromation out of this if thats the
+case and thats a good question. Since we are looking at how much can AI influence a field,
+how much someone gets paid, i feel like a complementary dataset would be the growth 
+of the degree itself aswell.
+
+So the researchers of this dataset, looked at the abilities of different fields of
+study, for example a computer scientist does different things, they code, they strategize,
+create websites, understand how to communicate what they are doing and did. 
+
+THIS IS SO IMPORTANT: THIS DATASET does not say AI is replacing these careers!!!!!,
+This is purely looking at whether AI complements or replaces, so it can genuinely be either
+and its up to you to make that judgment call yourself.
+
+So the authors of the dataset collected 52 different abilities of an occupation and grabbed
+scores of each ability that is assigned to the different occupations which corresponds to 
+different degrees.
+
+The people who amde the dataset, have different ways of defining the what AI is capable of
+doing, this is a multi-facted approach, where they look at a variety of things like
+how well AI can play chess, how well it can play a video game, how well it can translate,
+how well it can geenrate images et cetera.
+
+The dataset focueses on AI tech not robotics, so if you see an occupation that has a low
+AI score like a factory worker for example that doesn't mean that the factory worker is
+safe from AI, because maybe becuaese of AI we develope better technologies in the factory,
+that replace those jobs completely, and you need a smart brain to create something like
+that.
+
+Typically you'll see a higher AI exposure to fields with cognitive load, what i find
+interesting about that and actually cool about it, is that fields with high cognitive load
+have higher exposure, but people are like hey white collar jobs are at risk, but the thing
+is this could be AI enhancing the field now white collar jobs are even more important right?
+maybe im making opinionated claims here but i think its interesting to share my own
+interpretation. I mean when people become smarter with this enhancenements aren't blue
+collar jobs the one at risk in this situation? because with enhanced white collar jobs,
+we will develop better ways to replace blue collar jobs, at the moment this is just
+my personal speculation thesis, but i would be interesting to look into it, although,
+im really punishing myself with work but its also exciting, i feel like this project
+is becoming exciting to me now.
+
+Like obviously AI is more exposed to cognitive careers, as apposed to physical 
+career, that can be a good thing or a bad thing.
+
+So this AI score is based on a matrix of its own, the authors of the dataset, created 
+a matrix of the occupations tasks and how good AI is at doing those tasks, and connecting
+them together because the tasks that are being scored were different, i would assume that 
+was done through discretion, althought i may have missed that in my reading of the datasets
+write up.
+
+The authors of the dataset said that this is used by scholars, i guess im a 
+scholar now lol.
+
+
+
+#### What does median salary mean (not obvious)?
+
+#### How will i show you the rankings
+
+Other then the matrix i created at the top, i would like to also just breakdown the top careers
+from each corner of the matrix just so you can get an understanding of the spectrum. Since
+we are working with two variables, i need to find a way to turn two variables into
+one data point, i would assume i would have to use Z scores, but let me do some research
+i'll BRB!
+
+#### Degrees that are likely to have high AI exposure and low median salary
+
+On a pure logical basis you probably wouldn't want to be the one to choose a degree
+within the "red panel" of the chart. These careers, after a year out of college, the median pay
+is less than 60000, and the AI exposure score is above 50. the interesting degrees in this box
+is:
+
+
+
+#### What is the breakdown of degrees based on AI exposure and Median starting salary.
+
+
+
+The green area represents degrees that pay well right out of college and also have a 
+low AI exposure. This matters because, with the rapid advancemenets in this dystopian 
+technology you care about whether AI can do a lot of the things what you would consider
+a graduate in the field capable of. This is significant but its important to understand
+that AI exposure isn't automatically a bad thing. That is because careers with a 
+high AI exposure could be advancing at a high level, and a field grows because of AI,
+what once was a job for a mechanical engineer team, is now the job of one mechanical engineer or architect, or medical engineer whatever field you are in. this can go two ways, either
+there are now less jobs because one person can do the jobs of others. Since greedy
+scumbag corperations want to save as much money as possible they will take advantage of
+the short term benefit. or the other way this goes is that now one person can do more, more
+companies will need these people in there, to be competitive in the market, leading to more
+jobs. More paper, uhh more paper. If there are more jobs, you are more likely to not 
+be unemployed, therefor society as a whole will be in a better place. More people can
+afford health care, can afford food, and even you might be able to buy a home. Anyway, how can
+you trust this data, maybe its just made up, and you wasted your time listening, i care about you
+so i want to prove to you this data is real.
+
+#### How many people were surveyed to collect the data on salaries?
+
+```{r}
+ai_salary_majors |> 
+  group_by(broad_field_short) |> 
+  summarize(
+    median = median(n_graduates),
+    min = min(n_graduates),
+    max = max(n_graduates)
+  ) |> 
+  arrange(min) |> 
+  relocate(min, .after = broad_field_short)
+```
+
+The median, min and max are calculated based on a column in the data i've collected
+that is more of broad name for the degrees, because their are so many degrees
+it makes things easier to read. Just skimming through the lowest specific degree had
+16 people surveyed, thats the absolute minumum of 285 unique degrees, i feel pretty 
+comfortable with this data, and you should too. most of the broad categories seem to have
+a median in the hundreds. That matters because you want to make sure the person
+who collected this data didn't just interview one person and call it a day. because maybe
+that one person was lucky, or unlucky how can one person represent an entire degree, but when you 
+survey atleast 10 then you get a clearer picture, but we know from this data that we have so
+much more then just 10, most are in the hundreds. This matters because we don't want to base
+our claims on data that could be biased. If you wasted your time listening and makinf decision on
+the data and it turned out to have a low amount of people surveyed then you just DJ KHALED (played
+yourself).
+
+#### What does the supplier of the dataset say about the integrity?
+
+The dataset was supplied/shared by "Tidytuesday" this is an organization affiliated with 
+Posit which is an important company in the field of data science. I think that's
+important to know because the credibiility is a probably better then your average 
+kaggle dataset. If we dive deeper the starting salary was supplied from the U.S. 
+department of Education's "College Scorecared" and the AI disruption data comes from
+the AI Occupational Eposure (AIOE) Index by Feltan, Raj and Seamans (2021) that's a great
+last name btw. Understanding where the data is coming from is important, you want to know
+collected, and who made the data. If onf of your buddies, who you think is genuine idiot
+made the dataset, would you trustit? Compared to data from the government and people who
+you can look up and verify yourself. I would be pretty tone deaf to mention the government
+and just walk by, i know we like to not trust the government anymore, so i don't blame you
+if your raising your eyebrow. But for the sake of data i think its something i'd be willing to 
+bet on, probably not the house but its something you can look up and verify yourself.
+
+Here's a link to the government site: https://collegescorecard.ed.gov/data/
+Here's a link to the supplier of the AI exposure score: https://github.com/AIOE-Data/AIOE
+
+#### How many different institutions were surveyed?
+
+```{r}
+ai_salary_majors |> 
+  group_by(broad_field_short) |> 
+  summarize(
+    median = median(n_institutions),
+    min = min(n_institutions),
+    max = max(n_institutions)
+  ) |> 
+  arrange(min) |> 
+  relocate(min, .after = broad_field_short)
+```
+
+Some careers, only one instution was surveyed that decreases my confidence in the data
+slightly. Ths is important because maybe we only surveyed harvard students i mean those
+guys are the top 1%, if you are a harvard student congrats, but like the rest of us
+if you aren't a part of that 1% then this data doesn't really apply to you right? well most of the data
+and as you can see by the median is more then just 1 institute we have many. Which is a good sign
+overall i think from this point, and the fact that the supplier is relatively legit at face values,
+and that we are surveying many people i can think that you would make the assumption that this
+data is pretty strong. Anyway thats not for me to decide, your decision and beliefs are in your
+hands.
+
+#### Are their degrees that pay more affter 4 years rather than right away?
+
+```{r}
+ai_salary_majors |> 
+  mutate(salary_diff = median_salary_4yr - median_starting_salary, .after = median_salary_4yr) |> 
+  arrange(desc(salary_diff)) |> 
+  head(15) |> 
+  ggplot(aes(x = fct_reorder(field_of_study, salary_diff), y = salary_diff)) +
+  geom_col(fill = "#636B2F") +
+  coord_flip() +
+  labs(
+    x = "Salary difference 4yr vs 1yr",
+    y = "Degree",
+    title = "These degrees after 4 years out of college end up paying a lot more"
+  ) +
+  theme(panel.grid = element_blank(),
+        panel.border = element_blank(),
+        axis.text.y = element_text(face = "italic"))
+```
+
+Real estate degrees, people who usually immediately after college end up having to wait,
+becuase the median salary grows by 50,000 after 4 years which is crazy. This data
+matters because you might look at the 1 year after college number and be worried
+about your career but maybe you just have to be patient. Being patient is important
+because soem people might think of switching careers because they dont see the pay yet,
+but this shows that maybe you have to wait. If you switch your career you have to redo 
+the whole learning proces again, usually that's not ideal. Because you could be wasting
+a  lot of money on a new degree and time.
+
+#### Limitations
+
+The AI score was created in 2021, maybe it being 5 years old in a very fast growing
+field could be a problem but mayne the fundamentals are still in play here.
+
+#### If your degree wasn't mentioned earlier, here's an interactive plot
+
+
+```{r}
+#| warning: false
+#| echo: false
+
+suppressPackageStartupMessages(library(plotly))
+p <- ai_salary_majors |> 
+  ggplot(aes(x = ai_exposure_percentile, y = median_starting_salary)) +
+  geom_hline(yintercept = 60000) +
+  geom_vline(xintercept = 50) +
+  annotate("rect", xmin = 50, xmax = 100, ymin = 0, ymax = 60000, alpha = 0.2, fill = "#636B2F") +
+  annotate("rect", xmin = 50, xmax = 100, ymin = 60000, ymax = 115000, alpha = 0.2, fill = "#636B2F") +
+  annotate("rect", xmin = 0, xmax = 50, ymin = 0, ymax = 60000, alpha = 0.2, fill = "#636B2F") +
+  annotate("rect", xmin = 0, xmax = 50, ymin = 60000, ymax = 115000, alpha = 0.2, fill = "#636B2F") +
+  geom_point(aes(text = paste("degree:", field_of_study))) +
+  labs(
+    x = "AI expoure 1-100",
+    y = "Median starting salary",
+    title = "Your not so secret guide to the right path"
+  ) +
+  theme(panel.grid = element_blank())
+
+ggplotly(p)
+```
+
+#### AI Integrity statement
+
+AI was used to look up specific functions i forgot, it was used in a similiar way
+as i would with google, i'm not a robot therfor i dont have every piece of syntax
+memorized, AI is a faster version of google, all the writing is my own writing unless
+otherwise stated or cited.
+
+#### References
+
+Felten E, Raj M, Seamans R (2021) Occupational, industry, and geographic exposure to artificial intelligence: A novel dataset and its potential uses. Strategic Management Journal 42(12):2195–2217
