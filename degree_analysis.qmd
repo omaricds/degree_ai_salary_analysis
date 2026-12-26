@@ -62,6 +62,43 @@ ai_salary_majors |>
 
 ```
 
+#### What Does AI Exposure mean?
+
+The AI exposure score does not care about whether AI makes workers better at their job 
+or AI replaces the job itself. 
+
+Because a 100 score for AI exposure just means that AI has a lot to influence the field
+that could be replace or aid, either one.
+
+Since we are looking at how much can AI influence a the field, looking at how much
+pay is in the field tells a deeper story.
+
+So the researchers of this dataset, looked at the abilities of different fields of
+study, for example a computer scientist does different things, they code, they strategize,
+create websites, understand how to communicate what they are doing and did. 
+
+AI exposure is about AI, i know that sounds dumb, but its easy to be conflated with robotics.
+So if you see an occupation that has a low AI exposure, like a factory worker for example 
+that doesn't mean that the factory worker is safe from AI. 
+
+Because maybe we develop better technologies in the factory because of AI
+that replace the factory job completely.
+
+Typically you'll see a higher AI exposure to fields with cognitive load, what 
+
+these fields with high cognitive load have higher exposure, but people are like 
+
+"hey white collar jobs are at risk"
+
+This could be AI enhancing the field. 
+
+I mean when people become smarter with this enhancements aren't blue
+collar jobs the one at risk in this situation? 
+
+because with enhanced white collar jobs, we will develop better ways to replace 
+blue collar jobs, at the moment this is just my personal speculation thesis, 
+but i would be interesting to look into it.
+
 #### Degrees that are likely to have low AI exposure and low median salary
 
 ```{r}
@@ -102,12 +139,12 @@ suppressPackageStartupMessages(library(plotly))
 ai_salary_majors |> 
   ggplot(aes(x = ai_exposure_percentile, y = median_starting_salary)) +
   geom_point(alpha = 1) +
-  geom_hline(yintercept = 60000) +
-  geom_vline(xintercept = 50) +
   annotate("rect", xmin = 50, xmax = 100, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
   annotate("rect", xmin = 50, xmax = 100, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
   annotate("rect", xmin = 0, xmax = 50, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
   annotate("text", x = 25, y = 300, label = "Low salary & low AI exposure", fontface = "bold", size = 3) +
+  geom_hline(yintercept = 60000) +
+  geom_vline(xintercept = 50) +
   geom_text(data = lowsal_lowai, 
             aes(x = label_x, y = label_y, label = field_of_study),
             size = 5,
@@ -130,6 +167,9 @@ ai_salary_majors |>
   theme(panel.grid = element_blank(),
         plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
 ```
+These are very physical jobs, whether that's being in a lab, teaching people, 
+law enforcement, physical fitness.
+
 #### Degrees that are likely to have high AI exposure and low median salary
 
 ```{r}
@@ -198,70 +238,158 @@ ai_salary_majors |>
   theme(panel.grid = element_blank(),
         plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
 ```
+What i feel from this chart is a general mess, JK, let's write and see where,
+we end up com'mon ya'll lets get to it, so Business Administration being low paid,
+but high exposure to AI makes sense because its a electronic practice with many rules
+you have to memorize, but doing all that is going to be a lot, i mean what do you think
+will happen whil studying business, anyway let's gloss over that and move over
+to psychology, i know a lot of psych majors and its like dawg you are not
+serious if you are taking a psych degree period, anyway though, AI is a average
+therapist, but honestly its not the same, i've been to both, i've tried AI therapy,
+and its okay, i will admit i feel like im willing to admit more to AI then i 
+am to a Therapist, although i did cry in their face, the (therapist) and it 
+was genuinely fun experience that was 100% worth trying. but good luck to you if
+your a psychologist, anyway when it comes to General business its like dude, 
+choose a degree there's reason to be doing this BS, anyway im starting to realize that
+me writing a whole lot underneath each chart isn't really doing much for me, im gonna
+be honest or even the viewer, i feel like there's no reason for this, im better off
+having a way shorter discription underneath. idk we shall see let's keep writing.
+
+#### Degrees that are likely to have low AI exposure and high median salary
+
+```{r}
+#| warning: false
+#| echo: false
+
+change_name <- function(column, oldname, newname) {
+  column = if_else(column == oldname, newname, column)
+}
+
+highsal_lowai <- ai_salary_majors |>
+  filter(median_starting_salary > 60000 & ai_exposure_percentile < 50) |> 
+  arrange(desc(n_graduates)) |> 
+  head(4) |> 
+  mutate(
+    field_of_study = change_name(column = field_of_study, 
+                     oldname = "Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing", 
+                     newname = "General Nursing"),
+    field_of_study = change_name(column = field_of_study, 
+                     oldname = "Allied Health Diagnostic, Intervention, and Treatment Professions", 
+                     newname = "Health Science"),
+    field_of_study = change_name(column = field_of_study, 
+                     oldname = "Aerospace, Aeronautical, and Astronautical/Space Engineering", 
+                     newname = "Aerospace Engineering"),
+  )
+
+# This is to create columns of where i want the labels to be, coordinate wise.
+highsal_lowai <- highsal_lowai |> 
+  mutate(
+    label_x = 110,
+    label_y = seq(120000, 30000, length.out = n()) # I am using n() because if i ever change # of rows
+  )
+
+suppressPackageStartupMessages(library(plotly))
+ai_salary_majors |> 
+  ggplot(aes(x = ai_exposure_percentile, y = median_starting_salary)) +
+  geom_point(alpha = 1) +
+  annotate("rect", xmin = 0, xmax = 50, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
+  annotate("rect", xmin = 50, xmax = 100, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
+  annotate("rect", xmin = 50, xmax = 100, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
+  annotate("text", x = 25, y = 120000, label = "High salary & low AI exposure", fontface = "bold", size = 3) +
+  geom_hline(yintercept = 60000) +
+  geom_vline(xintercept = 50) +
+  geom_text(data = highsal_lowai, 
+            aes(x = label_x, y = label_y, label = field_of_study),
+            size = 5,
+            hjust = 0) +
+  geom_segment(data = highsal_lowai,
+               aes(xend = label_x - 1, yend = label_y), 
+               linewidth = 0.3,
+               linetype = "dotdash") + # The x and y are already inherited from the original ggplot2 function
+  scale_y_continuous(labels = dollar_format()) +
+  scale_x_continuous(labels = percent_format(scale = 1)) +
+  coord_cartesian(clip = "off",
+                  xlim = c(0, 100)) +
+  labs(
+    x = "",
+    y = "",
+    title = "",
+    subtitle = "",
+    caption = ""
+  ) +
+  theme(panel.grid = element_blank(),
+        plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
+```
+
+
+#### Degrees that are likely to have high AI exposure and high median salary
+
+```{r}
+#| warning: false
+#| echo: false
+
+change_name <- function(column, oldname, newname) {
+  column = if_else(column == oldname, newname, column)
+}
+
+highsal_highai <- ai_salary_majors |>
+  filter(median_starting_salary > 60000 & ai_exposure_percentile > 50) |> 
+  filter(!(field_of_study == "Computer and Information Sciences, General")) |> 
+  arrange(desc(n_graduates)) |> 
+  head(4) |> 
+  mutate(
+    field_of_study = change_name(column = field_of_study, 
+                     oldname = "Information Science/Studies", 
+                     newname = "Information Science"),
+    field_of_study = change_name(column = field_of_study, 
+                     oldname = "Electrical, Electronics, and Communications Engineering", 
+                     newname = "Electrical Engineering")
+  )
+
+# This is to create columns of where i want the labels to be, coordinate wise.
+highsal_highai <- highsal_highai |> 
+  mutate(
+    label_x = 110,
+    label_y = seq(120000, 30000, length.out = n()) # I am using n() because if i ever change # of rows
+  )
+
+suppressPackageStartupMessages(library(plotly))
+ai_salary_majors |> 
+  ggplot(aes(x = ai_exposure_percentile, y = median_starting_salary)) +
+  geom_point(alpha = 1) +
+  annotate("rect", xmin = 0, xmax = 50, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
+  annotate("rect", xmin = 0, xmax = 50, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
+  annotate("rect", xmin = 50, xmax = 100, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
+  annotate("text", x = 75, y = 120000, label = "High salary & high AI exposure", fontface = "bold", size = 3) +
+  geom_hline(yintercept = 60000) +
+  geom_vline(xintercept = 50) +
+  geom_text(data = highsal_highai, 
+            aes(x = label_x, y = label_y, label = field_of_study),
+            size = 5,
+            hjust = 0) +
+  geom_segment(data = highsal_highai,
+               aes(xend = label_x - 1, yend = label_y), 
+               linewidth = 0.3,
+               linetype = "dotdash") + # The x and y are already inherited from the original ggplot2 function
+  scale_y_continuous(labels = dollar_format()) +
+  scale_x_continuous(labels = percent_format(scale = 1)) +
+  coord_cartesian(clip = "off",
+                  xlim = c(0, 100)) +
+  labs(
+    x = "",
+    y = "",
+    title = "",
+    subtitle = "",
+    caption = ""
+  ) +
+  theme(panel.grid = element_blank(),
+        plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
+```
+
 
 ## Chapter 1
 
-#### What Does AI Exposure mean?
 
-The dataset has AI exposure scores for language, images and LLMs im assuming,
-at the moment i'm just looking at LLMs but i could look at images and languages
-aswell.
-
-What's incredibly important is that the Data collected on AI exposure, does not
-care about whether AI makes workers better at their job or AI replaces the job itself
-thats extremely important to understand because a 100 score for AI exposure just
-means that AI has a lot to influence the field that could be replace or aid, either one
-works. You may ask how are we going to get any infromation out of this if thats the
-case and thats a good question. Since we are looking at how much can AI influence a field,
-how much someone gets paid, i feel like a complementary dataset would be the growth 
-of the degree itself aswell.
-
-So the researchers of this dataset, looked at the abilities of different fields of
-study, for example a computer scientist does different things, they code, they strategize,
-create websites, understand how to communicate what they are doing and did. 
-
-THIS IS SO IMPORTANT: THIS DATASET does not say AI is replacing these careers!!!!!,
-This is purely looking at whether AI complements or replaces, so it can genuinely be either
-and its up to you to make that judgment call yourself.
-
-So the authors of the dataset collected 52 different abilities of an occupation and grabbed
-scores of each ability that is assigned to the different occupations which corresponds to 
-different degrees.
-
-The people who amde the dataset, have different ways of defining the what AI is capable of
-doing, this is a multi-facted approach, where they look at a variety of things like
-how well AI can play chess, how well it can play a video game, how well it can translate,
-how well it can geenrate images et cetera.
-
-The dataset focueses on AI tech not robotics, so if you see an occupation that has a low
-AI score like a factory worker for example that doesn't mean that the factory worker is
-safe from AI, because maybe becuaese of AI we develope better technologies in the factory,
-that replace those jobs completely, and you need a smart brain to create something like
-that.
-
-Typically you'll see a higher AI exposure to fields with cognitive load, what i find
-interesting about that and actually cool about it, is that fields with high cognitive load
-have higher exposure, but people are like hey white collar jobs are at risk, but the thing
-is this could be AI enhancing the field now white collar jobs are even more important right?
-maybe im making opinionated claims here but i think its interesting to share my own
-interpretation. I mean when people become smarter with this enhancenements aren't blue
-collar jobs the one at risk in this situation? because with enhanced white collar jobs,
-we will develop better ways to replace blue collar jobs, at the moment this is just
-my personal speculation thesis, but i would be interesting to look into it, although,
-im really punishing myself with work but its also exciting, i feel like this project
-is becoming exciting to me now.
-
-Like obviously AI is more exposed to cognitive careers, as apposed to physical 
-career, that can be a good thing or a bad thing.
-
-So this AI score is based on a matrix of its own, the authors of the dataset, created 
-a matrix of the occupations tasks and how good AI is at doing those tasks, and connecting
-them together because the tasks that are being scored were different, i would assume that 
-was done through discretion, althought i may have missed that in my reading of the datasets
-write up.
-
-The authors of the dataset said that this is used by scholars, i guess im a 
-scholar now lol.
 
 
 
