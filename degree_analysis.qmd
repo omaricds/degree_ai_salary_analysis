@@ -122,7 +122,8 @@ ai_salary_majors |>
   annotate("rect", xmin = 50, xmax = 100, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
   annotate("rect", xmin = 50, xmax = 100, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
   annotate("rect", xmin = 0, xmax = 50, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
-  annotate("text", x = 25, y = 300, label = "Low salary & low AI exposure", fontface = "bold", size = 3) +
+  annotate("text", x = 24, y = 300, label = "Low salary & low AI exposure", 
+           fontface = "bold", size = 3) +
   geom_hline(yintercept = 60000) +
   geom_vline(xintercept = 50) +
   geom_text(data = lowsal_lowai, 
@@ -145,7 +146,7 @@ ai_salary_majors |>
     caption = "Top 4 most graduates surveyed in this quadrant"
   ) +
   theme(panel.grid = element_blank(),
-        plot.margin = margin(5.5, 160, 5.5, 5.5)) # Allows me to have text outside of the chart
+        plot.margin = margin(5.5, 170, 5.5, 5.5)) # Allows me to have text outside of the chart
 ```
 General biology, seems to be an exception here, where its a career,
 that is still very physical but is less on the humanities side as 
@@ -198,7 +199,7 @@ ai_salary_majors |>
   annotate("rect", xmin = 0, xmax = 50, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
   annotate("rect", xmin = 50, xmax = 100, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
   annotate("rect", xmin = 0, xmax = 50, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
-  annotate("text", x = 75, y = 300, label = "Low salary & high AI exposure", fontface = "bold", size = 3) +
+  annotate("text", x = 77, y = 300, label = "Low salary & high AI exposure", fontface = "bold", size = 3) +
   geom_hline(yintercept = 60000) +
   geom_vline(xintercept = 50) +
   geom_text(data = lowsal_highai, 
@@ -221,14 +222,14 @@ ai_salary_majors |>
     caption = "Top 4 most graduates surveyed in this quadrant"
   ) +
   theme(panel.grid = element_blank(),
-        plot.margin = margin(5.5, 160, 5.5, 5.5)) # Allows me to have text outside of the chart
+        plot.margin = margin(5.5, 170, 5.5, 5.5)) # Allows me to have text outside of the chart
 ```
 
 Would you go out of your way to watch a in-person presentation by ChatGPT?
 
 I hope not.
 
-But you would if it was your favorite artist, or someone inspired you, someone
+But you would if it was your favorite artist, or someone who inspired you, someone
 you know will share something meaningful. 
 
 So AI exposure doesn't mean that AI is going to replace communicators, it could be 
@@ -244,7 +245,7 @@ time its not a tech demo about Claude...
 
 its a tech demo PRESENTED by Claude.
 
-#### Degrees that are likely to have low AI exposure and high median salary
+#### Degrees that are mentally demanding and mistakes carry extreme risks have low AI exposure, and pay a lot.
 
 ```{r}
 #| warning: false
@@ -284,7 +285,7 @@ ai_salary_majors |>
   annotate("rect", xmin = 0, xmax = 50, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
   annotate("rect", xmin = 50, xmax = 100, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
   annotate("rect", xmin = 50, xmax = 100, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
-  annotate("text", x = 25, y = 120000, label = "High salary & low AI exposure", fontface = "bold", size = 3) +
+  annotate("text", x = 23, y = 120000, label = "High salary & low AI exposure", fontface = "bold", size = 3) +
   geom_hline(yintercept = 60000) +
   geom_vline(xintercept = 50) +
   geom_text(data = highsal_lowai, 
@@ -307,11 +308,16 @@ ai_salary_majors |>
     caption = "Top 4 most graduates surveyed in this quadrant"
   ) +
   theme(panel.grid = element_blank(),
-        plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
+        plot.margin = margin(5.5, 170, 5.5, 5.5)) # Allows me to have text outside of the chart
 ```
 
+A mistake in code in computer science, can cause a bug on a website 
 
-#### Degrees that are likely to have high AI exposure and high median salary
+its inconvenient, and can cost money but isn't directly harming someone. 
+
+But in these careers small mistakes, like hallucinations from AI, can directly hurt a lot of people.
+
+#### Degrees that are mentally demanding, aren't physically demanding, and carry less risk, pay a lot, but have high AI exposure
 
 ```{r}
 #| warning: false
@@ -349,7 +355,7 @@ ai_salary_majors |>
   annotate("rect", xmin = 0, xmax = 50, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
   annotate("rect", xmin = 0, xmax = 50, ymin = 60000, ymax = 115000, alpha = 1, fill = "#636B2F") +
   annotate("rect", xmin = 50, xmax = 100, ymin = 0, ymax = 60000, alpha = 1, fill = "#636B2F") +
-  annotate("text", x = 75, y = 120000, label = "High salary & high AI exposure", fontface = "bold", size = 3) +
+  annotate("text", x = 77, y = 120000, label = "High salary & high AI exposure", fontface = "bold", size = 3) +
   geom_hline(yintercept = 60000) +
   geom_vline(xintercept = 50) +
   geom_text(data = highsal_highai, 
@@ -372,32 +378,53 @@ ai_salary_majors |>
     caption = "Top 4 most graduates surveyed in this quadrant"
   ) +
   theme(panel.grid = element_blank(),
-        plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
+        plot.margin = margin(5.5, 170, 5.5, 5.5)) # Allows me to have text outside of the chart
 ```
 
-The green area represents degrees that pay well right out of college and also have a 
-low AI exposure. This matters because, with the rapid advancemenets in this dystopian 
-technology you care about whether AI can do a lot of the things what you would consider
-a graduate in the field capable of. This is significant but its important to understand
-that AI exposure isn't automatically a bad thing. That is because careers with a 
-high AI exposure could be advancing at a high level, and a field grows because of AI,
-what once was a job for a mechanical engineer team, is now the job of one mechanical engineer or architect, or medical engineer whatever field you are in. this can go two ways, either
-there are now less jobs because one person can do the jobs of others. Since greedy
-scumbag corperations want to save as much money as possible they will take advantage of
-the short term benefit. or the other way this goes is that now one person can do more, more
-companies will need these people in there, to be competitive in the market, leading to more
-jobs. More paper, uhh more paper. If there are more jobs, you are more likely to not 
-be unemployed, therefor society as a whole will be in a better place. More people can
-afford health care, can afford food, and even you might be able to buy a home. Anyway, how can
-you trust this data, maybe its just made up, and you wasted your time listening, i care about you
-so i want to prove to you this data is real.
+AI exposure isn't automatically a bad thing. 
 
-I mean when people become smarter with this enhancements aren't blue
-collar jobs the one at risk in this situation? 
+I hope you've noticed how often i've said this, if you've picked this up, give yourself
+a hug, you can do it.
+
+wrap your arms around your body, you got this.
+
+...
+
+okay we're ready,
+
+A field can grow because of AI, what once was a job for a mechanical engineer team, is now the job of one mechanical engineer or architect, or medical engineer whatever field you are in. 
+
+Short term:
+
+there are now less jobs because one person can do the jobs of others. 
+
+Since greedy scumbag corperations want to save as much money as possible they will take advantage of
+the short term benefit. 
+
+Long term:
+
+To be competitive in the market, Businesses will need more people who are capable, leading to more
+jobs. the edge AI gave was only for the short terms, and companies will realize that they need more people, since AI is a multiplier, we need more peopel to multiply from,
+
+If there are more jobs, you are more likely to not be unemployed, therefor society 
+as a whole will be in a better place. More people can afford health care, can afford food, and even you might be able to buy a home.
 
 because with enhanced white collar jobs, we will develop better ways to replace 
 blue collar jobs, at the moment this is just my personal speculation thesis, 
-but i would be interesting to look into it.
+but it would be interesting to look into it.
+
+I mean when people become smarter with thess enhancements aren't blue
+collar jobs the one at risk in this situation? 
+
+sorry blue color jobs, although you guys tend to get the short end of the stick
+historically speaking because of technology.
+
+How can you trust this data? 
+
+maybe its just made up, and you wasted your time listening, i care about you.
+
+Let me show what evidence i have gathered about this data.
+
 
 #### How many people were surveyed to collect the data on salaries?
 
@@ -413,38 +440,48 @@ ai_salary_majors |>
   relocate(min, .after = broad_field_short)
 ```
 
-The median, min and max are calculated based on a column in the data i've collected
-that is more of broad name for the degrees, because their are so many degrees
-it makes things easier to read. Just skimming through the lowest specific degree had
-16 people surveyed, thats the absolute minumum of 285 unique degrees, i feel pretty 
-comfortable with this data, and you should too. most of the broad categories seem to have
-a median in the hundreds. That matters because you want to make sure the person
-who collected this data didn't just interview one person and call it a day. because maybe
-that one person was lucky, or unlucky how can one person represent an entire degree, but when you 
-survey atleast 10 then you get a clearer picture, but we know from this data that we have so
-much more then just 10, most are in the hundreds. This matters because we don't want to base
-our claims on data that could be biased. If you wasted your time listening and makinf decision on
-the data and it turned out to have a low amount of people surveyed then you just DJ KHALED (played
-yourself).
+The lowest specific degree had 16 people surveyed, thats the absolute minumum of 
+285 unique degrees. 
+
+You want to make sure the person who collected this data didn't just interview one person 
+and call it a day. 
+
+because maybe that one person was lucky, or unlucky how can one person represent 
+an entire degree? 
+
+but when you  survey atleast 10 then you get a clearer picture, but we know from this data that we have so much more then just 10, most are in the hundreds. 
+
 
 #### What does the supplier of the dataset say about the integrity?
 
-The dataset was supplied/shared by "Tidytuesday" this is an organization affiliated with 
-Posit which is an important company in the field of data science. I think that's
-important to know because the credibiility is a probably better then your average 
-kaggle dataset. If we dive deeper the starting salary was supplied from the U.S. 
-department of Education's "College Scorecared" and the AI disruption data comes from
-the AI Occupational Eposure (AIOE) Index by Feltan, Raj and Seamans (2021) that's a great
-last name btw. Understanding where the data is coming from is important, you want to know
-collected, and who made the data. If onf of your buddies, who you think is genuine idiot
-made the dataset, would you trustit? Compared to data from the government and people who
-you can look up and verify yourself. I would be pretty tone deaf to mention the government
+The dataset was supplied by "Tidytuesday" this is an organization affiliated with 
+Posit which is an important company in the field of data science. 
+
+I think that's important to know because the credibiility is a probably better then 
+your average kaggle dataset. 
+
+If we dive deeper the starting salary was supplied from the U.S. department of 
+Education's "College Scorecared."
+
+and the AI disruption data comes from the AI Occupational Eposure (AIOE) Index by Feltan, Raj and Seamans (2021). 
+
+that's a great last name btw. 
+
+If one of your buddies, who you think is a genuine idiot
+made the dataset, would you trust it? Compared to data from the government and people who
+you can look up and verify yourself. 
+
+I would be pretty tone deaf to mention the government
 and just walk by, i know we like to not trust the government anymore, so i don't blame you
-if your raising your eyebrow. But for the sake of data i think its something i'd be willing to 
-bet on, probably not the house but its something you can look up and verify yourself.
+if your raising your eyebrow. 
+
+But data wise its going to be a lot more trustworthy then a single person.
+
+WERE DEALING WITH PROFESSIONALS HERE GODDAMMIT.
 
 Here's a link to the government site: https://collegescorecard.ed.gov/data/
-Here's a link to the supplier of the AI exposure score: https://github.com/AIOE-Data/AIOE
+Here's a link to the supplier of the AI exposure percentile: https://github.com/AIOE-Data/AIOE
+My Github Repo:
 
 #### How many different institutions were surveyed?
 
@@ -460,22 +497,19 @@ ai_salary_majors |>
   relocate(min, .after = broad_field_short)
 ```
 
-Some careers, only one instution was surveyed that decreases my confidence in the data
-slightly. Ths is important because maybe we only surveyed harvard students i mean those
+Some degrees, only have one instution that was surveyed that decreases my confidence in the data
+slightly.
+
+Ths is important because maybe we only surveyed harvard students i mean those
 guys are the top 1%, if you are a harvard student congrats, but like the rest of us
-if you aren't a part of that 1% then this data doesn't really apply to you right? well most of the data
-and as you can see by the median is more then just 1 institute we have many. Which is a good sign
+
+if you aren't a part of that 1% then this data doesn't really apply to you right? 
+
 overall i think from this point, and the fact that the supplier is relatively legit at face values,
 and that we are surveying many people i can think that you would make the assumption that this
-data is pretty strong. Anyway thats not for me to decide, your decision and beliefs are in your
-hands.
+data is pretty strong. 
 
-#### Limitations
-
-The AI score was created in 2021, maybe it being 5 years old in a very fast growing
-field could be a problem, but i doubt the tasks of most jobs have changed that much.
-
-I am not a Statistician atleast not yet.
+Thats not for me to decide, your decision and beliefs are in your hands.
 
 #### If your degree wasn't mentioned earlier, here's an interactive plot
 
@@ -503,6 +537,16 @@ p <- ai_salary_majors |>
 
 ggplotly(p)
 ```
+
+#### Limitations
+
+The AI score was created in 2021, maybe it being 5 years old in a very fast growing
+field could be a problem, but i doubt the tasks of most jobs have changed that much.
+
+I do not have a degree, atleast not yet, as long as you're not degreeist, 
+we're sqaure, like jack dorsey am i right...
+
+not funny.
 
 #### References
 
