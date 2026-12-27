@@ -64,42 +64,22 @@ ai_salary_majors |>
 
 #### What Does AI Exposure mean?
 
-The AI exposure score does not care about whether AI makes workers better at their job 
-or AI replaces the job itself. 
+The AI exposure percentage does not care about whether AI makes you better at the job 
+or AI replaces your job.
 
-Because a 100 score for AI exposure just means that AI has a lot to influence the field
-that could be replace or aid, either one.
-
-Since we are looking at how much can AI influence a the field, looking at how much
-pay is in the field tells a deeper story.
-
-So the researchers of this dataset, looked at the abilities of different fields of
-study, for example a computer scientist does different things, they code, they strategize,
-create websites, understand how to communicate what they are doing and did. 
+Since we are looking at how much can AI influence a degree, looking at how much
+pay is in the field at the same time, shows you what degrees may be worth your
+time, and ulimately help you in your decision making process.
 
 AI exposure is about AI, i know that sounds dumb, but its easy to be conflated with robotics.
 So if you see an occupation that has a low AI exposure, like a factory worker for example 
 that doesn't mean that the factory worker is safe from AI. 
 
-Because maybe we develop better technologies in the factory because of AI
-that replace the factory job completely.
+Because maybe we develop better technologies in the factory and because of AI
+that replaces the factory job completely.
 
-Typically you'll see a higher AI exposure to fields with cognitive load, what 
 
-these fields with high cognitive load have higher exposure, but people are like 
-
-"hey white collar jobs are at risk"
-
-This could be AI enhancing the field. 
-
-I mean when people become smarter with this enhancements aren't blue
-collar jobs the one at risk in this situation? 
-
-because with enhanced white collar jobs, we will develop better ways to replace 
-blue collar jobs, at the moment this is just my personal speculation thesis, 
-but i would be interesting to look into it.
-
-#### Degrees that are likely to have low AI exposure and low median salary
+#### Physical Degrees with a lot of Human - Human connection have a high AI exposure, and enter fields that pay less.
 
 ```{r}
 #| warning: false
@@ -162,15 +142,20 @@ ai_salary_majors |>
     y = "",
     title = "",
     subtitle = "",
-    caption = ""
+    caption = "Top 4 most graduates surveyed in this quadrant"
   ) +
   theme(panel.grid = element_blank(),
-        plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
+        plot.margin = margin(5.5, 160, 5.5, 5.5)) # Allows me to have text outside of the chart
 ```
-These are very physical jobs, whether that's being in a lab, teaching people, 
-law enforcement, physical fitness.
+General biology, seems to be an exception here, where its a career,
+that is still very physical but is less on the humanities side as 
+physical education (Kinesiology), Teachers, and Criminal Justice (Police, etc.).
 
-#### Degrees that are likely to have high AI exposure and low median salary
+I think that may be the case because the median salary is based on students
+a year out of college. I would assume its a lot harder to get into a lab,
+then most jobs.
+
+#### Degrees that have less physicality to it, but still have a lot of human-human interaction, have more AI exposure and enter fields that pay less 
 
 ```{r}
 #| warning: false
@@ -233,27 +218,31 @@ ai_salary_majors |>
     y = "",
     title = "",
     subtitle = "",
-    caption = ""
+    caption = "Top 4 most graduates surveyed in this quadrant"
   ) +
   theme(panel.grid = element_blank(),
-        plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
+        plot.margin = margin(5.5, 160, 5.5, 5.5)) # Allows me to have text outside of the chart
 ```
-What i feel from this chart is a general mess, JK, let's write and see where,
-we end up com'mon ya'll lets get to it, so Business Administration being low paid,
-but high exposure to AI makes sense because its a electronic practice with many rules
-you have to memorize, but doing all that is going to be a lot, i mean what do you think
-will happen whil studying business, anyway let's gloss over that and move over
-to psychology, i know a lot of psych majors and its like dawg you are not
-serious if you are taking a psych degree period, anyway though, AI is a average
-therapist, but honestly its not the same, i've been to both, i've tried AI therapy,
-and its okay, i will admit i feel like im willing to admit more to AI then i 
-am to a Therapist, although i did cry in their face, the (therapist) and it 
-was genuinely fun experience that was 100% worth trying. but good luck to you if
-your a psychologist, anyway when it comes to General business its like dude, 
-choose a degree there's reason to be doing this BS, anyway im starting to realize that
-me writing a whole lot underneath each chart isn't really doing much for me, im gonna
-be honest or even the viewer, i feel like there's no reason for this, im better off
-having a way shorter discription underneath. idk we shall see let's keep writing.
+
+Would you go out of your way to watch a in-person presentation by ChatGPT?
+
+I hope not.
+
+But you would if it was your favorite artist, or someone inspired you, someone
+you know will share something meaningful. 
+
+So AI exposure doesn't mean that AI is going to replace communicators, it could be 
+interpreted in i think two different ways.
+
+either AI will make script writing easier, making presentations easier, and
+in the long run enhance communication majors.
+
+or
+
+we will live in the dystopian world with Claude live tech demos. But this
+time its not a tech demo about Claude... 
+
+its a tech demo PRESENTED by Claude.
 
 #### Degrees that are likely to have low AI exposure and high median salary
 
@@ -315,7 +304,7 @@ ai_salary_majors |>
     y = "",
     title = "",
     subtitle = "",
-    caption = ""
+    caption = "Top 4 most graduates surveyed in this quadrant"
   ) +
   theme(panel.grid = element_blank(),
         plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
@@ -380,36 +369,11 @@ ai_salary_majors |>
     y = "",
     title = "",
     subtitle = "",
-    caption = ""
+    caption = "Top 4 most graduates surveyed in this quadrant"
   ) +
   theme(panel.grid = element_blank(),
         plot.margin = margin(5.5, 200, 5.5, 5.5)) # Allows me to have text outside of the chart
 ```
-
-
-## Chapter 1
-
-
-
-
-
-#### What does median salary mean (not obvious)?
-
-#### How will i show you the rankings
-
-Other then the matrix i created at the top, i would like to also just breakdown the top careers
-from each corner of the matrix just so you can get an understanding of the spectrum. Since
-we are working with two variables, i need to find a way to turn two variables into
-one data point, i would assume i would have to use Z scores, but let me do some research
-i'll BRB!
-
-
-
-
-
-#### What is the breakdown of degrees based on AI exposure and Median starting salary.
-
-
 
 The green area represents degrees that pay well right out of college and also have a 
 low AI exposure. This matters because, with the rapid advancemenets in this dystopian 
@@ -427,6 +391,13 @@ be unemployed, therefor society as a whole will be in a better place. More peopl
 afford health care, can afford food, and even you might be able to buy a home. Anyway, how can
 you trust this data, maybe its just made up, and you wasted your time listening, i care about you
 so i want to prove to you this data is real.
+
+I mean when people become smarter with this enhancements aren't blue
+collar jobs the one at risk in this situation? 
+
+because with enhanced white collar jobs, we will develop better ways to replace 
+blue collar jobs, at the moment this is just my personal speculation thesis, 
+but i would be interesting to look into it.
 
 #### How many people were surveyed to collect the data on salaries?
 
@@ -499,39 +470,12 @@ and that we are surveying many people i can think that you would make the assump
 data is pretty strong. Anyway thats not for me to decide, your decision and beliefs are in your
 hands.
 
-#### Are their degrees that pay more affter 4 years rather than right away?
-
-```{r}
-ai_salary_majors |> 
-  mutate(salary_diff = median_salary_4yr - median_starting_salary, .after = median_salary_4yr) |> 
-  arrange(desc(salary_diff)) |> 
-  head(15) |> 
-  ggplot(aes(x = fct_reorder(field_of_study, salary_diff), y = salary_diff)) +
-  geom_col(fill = "#636B2F") +
-  coord_flip() +
-  labs(
-    x = "Salary difference 4yr vs 1yr",
-    y = "Degree",
-    title = "These degrees after 4 years out of college end up paying a lot more"
-  ) +
-  theme(panel.grid = element_blank(),
-        panel.border = element_blank(),
-        axis.text.y = element_text(face = "italic"))
-```
-
-Real estate degrees, people who usually immediately after college end up having to wait,
-becuase the median salary grows by 50,000 after 4 years which is crazy. This data
-matters because you might look at the 1 year after college number and be worried
-about your career but maybe you just have to be patient. Being patient is important
-because soem people might think of switching careers because they dont see the pay yet,
-but this shows that maybe you have to wait. If you switch your career you have to redo 
-the whole learning proces again, usually that's not ideal. Because you could be wasting
-a  lot of money on a new degree and time.
-
 #### Limitations
 
 The AI score was created in 2021, maybe it being 5 years old in a very fast growing
-field could be a problem but mayne the fundamentals are still in play here.
+field could be a problem, but i doubt the tasks of most jobs have changed that much.
+
+I am not a Statistician atleast not yet.
 
 #### If your degree wasn't mentioned earlier, here's an interactive plot
 
@@ -559,13 +503,6 @@ p <- ai_salary_majors |>
 
 ggplotly(p)
 ```
-
-#### AI Integrity statement
-
-AI was used to look up specific functions i forgot, it was used in a similiar way
-as i would with google, i'm not a robot therfor i dont have every piece of syntax
-memorized, AI is a faster version of google, all the writing is my own writing unless
-otherwise stated or cited.
 
 #### References
 
