@@ -362,7 +362,7 @@ ai_salary_majors |>
 
 AI exposure isn't automatically a bad thing.
 
-I hope you've noticed how often implied this is, if you've picked this up, give yourself a hug, you can do it. 
+I hope you've noticed how often implied this is, if you've picked this up, give yourself a hug, you can do it.
 
 wrap your arms around your body, you got this.
 
@@ -423,11 +423,11 @@ The starting salary was supplied from the U.S. department of Education's "Colleg
 
 and the AI disruption data comes from the AI Occupational Eposure (AIOE) Index by Feltan, Raj and Seamans (2021).
 
-Here's a link to the government site: https://collegescorecard.ed.gov/data/ 
+Here's a link to the government site: https://collegescorecard.ed.gov/data/
 
-Here's a link to the supplier of the AI exposure percentile: https://github.com/AIOE-Data/AIOE 
+Here's a link to the supplier of the AI exposure percentile: https://github.com/AIOE-Data/AIOE
 
-My Github Repo: https://github.com/omaricds/degree_ai_salary_analysis 
+My Github Repo: https://github.com/omaricds/degree_ai_salary_analysis
 
 #### How many different institutions were surveyed?
 
