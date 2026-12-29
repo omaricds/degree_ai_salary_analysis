@@ -427,7 +427,7 @@ Here's a link to the government site: https://collegescorecard.ed.gov/data/
 
 Here's a link to the supplier of the AI exposure percentile: https://github.com/AIOE-Data/AIOE 
 
-My Github Repo: 
+My Github Repo: https://github.com/omaricds/degree_ai_salary_analysis 
 
 #### How many different institutions were surveyed?
 
